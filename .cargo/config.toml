@@ -1,0 +1,3 @@
+# Keep parallel rustc jobs modest on low-RAM hosts (e.g. Raspberry Pi).
+[build]
+jobs = 2

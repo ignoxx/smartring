@@ -1,0 +1,11 @@
+.DS_Store
+.venv/
+__pycache__/
+target/
+node_modules/
+web/dist/
+health_app_export*
+*.db
+*.db-*
+crates/server/bindings/
+*.tsbuildinfo

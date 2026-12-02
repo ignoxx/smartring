@@ -1,0 +1,17 @@
+# Bluetooth goes through the host's bluetoothd over the D-Bus system socket:
+# no host networking, no privileged mode.
+services:
+  smartring:
+    image: smartring:latest
+    container_name: smartring
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8787:8787"
+    environment:
+      SMARTRING_TZ: Europe/Berlin
+      SMARTRING_RING_NAME: Smart Ring XXXX
+      RUST_LOG: info
+    volumes:
+      - /run/dbus/system_bus_socket:/run/dbus/system_bus_socket
+      - ./data:/data
+      - ./backups:/backups

@@ -1,0 +1,25 @@
+# Throwaway probe: does background BLE work under free SideStore signing? Generate with `xcodegen`.
+name: RingProbe
+options:
+  bundleIdPrefix: dev.ignoxx
+  deploymentTarget: { iOS: "17.0" }
+targets:
+  RingProbe:
+    type: application
+    platform: iOS
+    sources: [Sources]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.ignoxx.ringprobe
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1"
+    info:
+      path: Sources/Info.plist
+      properties:
+        CFBundleDisplayName: Ring Probe
+        UILaunchScreen: {}
+        UIBackgroundModes: [bluetooth-central, fetch]
+        BGTaskSchedulerPermittedIdentifiers: [dev.ignoxx.ringprobe.refresh]
+        NSBluetoothAlwaysUsageDescription: Syncs history from your smart ring.
+        UIFileSharingEnabled: true
+        LSSupportsOpeningDocumentsInPlace: true
